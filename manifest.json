@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Громче — звук вкладки",
+  "short_name": "Громче",
+  "description": "Уменьшайте или усиливайте звук выбранной вкладки от 0 до 500%. Отдельная громкость для каждой вкладки.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "tabCapture", "offscreen"],
+  "action": {
+    "default_title": "Громче — звук этой вкладки",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "24": "icons/24.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "background": { "service_worker": "worker.js" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; object-src 'none'; base-uri 'none';"
+  }
+}

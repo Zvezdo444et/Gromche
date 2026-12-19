@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Громче — звук вкладки</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/48.png" width="28" height="28" alt="">
+    <h1>Громче</h1>
+    <button id="reset" title="Вернуть 100% и отключить обработку звука" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4v6h6M4 10a8.5 8.5 0 1 1 .8 6.8"/></svg>
+      Сброс
+    </button>
+  </header>
+
+  <main>
+    <div id="tab">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9.5h18"/></svg>
+      <span id="host" dir="auto">Текущая вкладка</span>
+    </div>
+
+    <fieldset id="controls" aria-label="Громкость этой вкладки" disabled>
+      <div class="readout">
+        <button id="down" aria-label="Уменьшить громкость на 10%" title="Тише на 10%">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+        </button>
+        <output for="volume"><span id="number">100</span><span class="unit">%</span></output>
+        <button id="up" aria-label="Увеличить громкость на 10%" title="Громче на 10%">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        </button>
+      </div>
+
+      <div class="slider">
+        <div id="wave" aria-hidden="true"></div>
+        <input type="range" id="volume" min="0" max="500" step="5" value="100" aria-label="Громкость вкладки">
+      </div>
+      <div class="scale" aria-hidden="true">
+        <span>0%</span><i></i><i></i><i></i><i></i><span>500%</span>
+      </div>
+
+      <div class="presets">
+        <button id="mute" aria-label="Выключить звук" title="Выключить звук">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+            <path class="off" d="m16 9.5 5 5m0-5-5 5"/>
+            <path class="on" d="M16 9a4 4 0 0 1 0 6m2.8-9a8 8 0 0 1 0 12"/>
+          </svg>
+        </button>
+        <button data-level="100">100%</button>
+        <button data-level="150">150%</button>
+        <button data-level="200">200%</button>
+        <button data-level="300">300%</button>
+      </div>
+    </fieldset>
+    <p id="notice" role="status" hidden></p>
+  </main>
+</body>
+</html>
