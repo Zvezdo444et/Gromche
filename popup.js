@@ -57,7 +57,7 @@ async function change(value, sliding = false) {
   if (state?.level != null) render(state.level, state.restore);
   else render(100, 100);
   if (!state || state.failed) {
-    notice('Не удалось подключить звук. Если вкладка уже транслируется, остановите трансляцию и повторите попытку.');
+    notice('Не удалось изменить звук на этой странице. Обновите страницу и попробуйте снова.');
   }
 }
 

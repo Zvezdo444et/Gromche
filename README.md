@@ -12,6 +12,7 @@ Gromche (Громче) is a small Chrome extension that lets you change the volu
 - **Presets** — switch to 100%, 150%, 200% or 300% in one click.
 - **Mute** — click the speaker to mute the tab. Click again to restore the previous volume.
 - **Peak limiter** — reduces the gain on loud peaks to keep the boosted signal from clipping.
+- **Fullscreen-safe** — processes the page's own audio with Web Audio, so native video fullscreen keeps working without a capture indicator.
 
 ## Installation and usage
 
@@ -24,9 +25,9 @@ The controls are in Russian. Try **150%** for a quiet video. The level stays wit
 
 ## How it works
 
-The extension uses `chrome.tabCapture` to get audio from the selected tab. An offscreen document runs a separate Web Audio graph for each tab, so playback continues after the popup closes. The toolbar badge shows the current level while processing is active.
+Gromche injects a content script into pages and processes the page's own `<video>` and `<audio>` elements with the Web Audio API. Each media element is routed through a gain node and, above 100%, a peak limiter. The chosen level is stored per tab in `chrome.storage.session`, so playback continues after the popup closes.
 
-Chrome may show a capture indicator. Gromche processes audio locally, never records or uploads it, and does not use the microphone or capture video.
+Because the extension does not use `chrome.tabCapture`, Chrome's native fullscreen keeps working and no capture indicator appears. Gromche processes audio locally, never records or uploads it, and does not use the microphone or capture video. Media from cross-origin sources without CORS and DRM-protected media is left untouched so sound is never lost.
 
 ## Running from source
 
